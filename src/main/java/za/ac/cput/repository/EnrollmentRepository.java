@@ -10,12 +10,8 @@ import java.util.List;
 
 @Repository
 public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
-    boolean existsByCustomerAndCourse(User customer, Course course);
-
-    List<Enrollment> findByCustomer(User customer);
-
+    boolean existsByStudentAndCourse(User student, Course course);
+    List<Enrollment> findByStudent(User student);
     List<Enrollment> findByCourse(Course course);
-
     List<Enrollment> findByStatus(Enrollment.Status status);
 }
-
